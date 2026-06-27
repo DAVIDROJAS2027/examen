@@ -34,13 +34,17 @@
         </label>
       </div>
 
-      <p class="total-info">Banco de preguntas disponibles: <strong id="total-count">0</strong></p>
+      <p class="total-info">Banco principal: <strong id="total-count">0</strong> preguntas · Banco extra: <strong id="extra-count">0</strong> preguntas</p>
 
-      <button id="start-btn" class="btn btn-primary">Iniciar examen ▶</button>
+      <button id="start-btn" class="btn btn-primary">Iniciar examen (banco principal) ▶</button>
+      <button id="start-extra-btn" class="btn btn-secondary">Examen de posibles preguntas (40% señales) 🎯</button>
     </section>
 
     <!-- Pantalla del examen -->
     <section id="quiz-screen" class="card hidden">
+      <div class="quiz-topbar">
+        <button id="home-btn" class="btn-home">🏠 Volver al inicio</button>
+      </div>
       <div class="quiz-header">
         <span id="progress-text">Pregunta 1 de 20</span>
         <span id="category-tag" class="tag">Categoría</span>
@@ -51,6 +55,7 @@
       <div id="options" class="options"></div>
 
       <div class="quiz-nav">
+        <button id="prev-btn" class="btn btn-secondary">← Anterior</button>
         <button id="next-btn" class="btn btn-primary" disabled>Siguiente →</button>
       </div>
     </section>
@@ -80,6 +85,7 @@
   </footer>
 
   <script src="questions.js"></script>
+  <script src="questions-extra.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

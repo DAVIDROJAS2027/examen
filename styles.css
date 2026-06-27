@@ -84,7 +84,23 @@ h3 { margin: 22px 0 12px; color: var(--accent); }
 .btn-primary { background: var(--primary); color: #1a1100; }
 .btn-secondary { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
 
+#start-screen .btn { width: 100%; margin-top: 12px; }
+
 /* Quiz */
+.quiz-topbar { margin-bottom: 14px; }
+.btn-home {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .12s, border-color .12s;
+}
+.btn-home:hover { color: var(--text); border-color: var(--accent); }
+
 .quiz-header {
   display: flex; justify-content: space-between; align-items: center;
   font-size: .9rem; color: var(--text-dim); margin-bottom: 10px;
@@ -123,7 +139,7 @@ h3 { margin: 22px 0 12px; color: var(--accent); }
 .option.wrong { border-color: var(--wrong); background: rgba(239,68,68,.15); }
 .option.locked { cursor: default; }
 
-.quiz-nav { margin-top: 24px; text-align: right; }
+.quiz-nav { margin-top: 24px; display: flex; justify-content: space-between; gap: 12px; }
 
 /* Resultado */
 .score-circle {

@@ -8,9 +8,11 @@ const quizScreen   = document.getElementById("quiz-screen");
 const resultScreen = document.getElementById("result-screen");
 
 const totalCountEl  = document.getElementById("total-count");
+const extraCountEl  = document.getElementById("extra-count");
 const numSelect     = document.getElementById("num-questions");
 const shuffleCheck  = document.getElementById("shuffle");
 const startBtn      = document.getElementById("start-btn");
+const startExtraBtn = document.getElementById("start-extra-btn");
 
 const progressText  = document.getElementById("progress-text");
 const categoryTag   = document.getElementById("category-tag");
@@ -18,6 +20,8 @@ const progressFill  = document.getElementById("progress-fill");
 const questionText  = document.getElementById("question-text");
 const optionsEl     = document.getElementById("options");
 const nextBtn       = document.getElementById("next-btn");
+const prevBtn       = document.getElementById("prev-btn");
+const homeBtn       = document.getElementById("home-btn");
 
 const scoreCircle   = document.getElementById("score-circle");
 const scorePercent  = document.getElementById("score-percent");
@@ -34,6 +38,7 @@ let current = 0;
 let answers = [];         // índice elegido por el usuario en cada pregunta
 
 totalCountEl.textContent = QUESTIONS.length;
+extraCountEl.textContent = QUESTIONS_EXTRA.length;
 
 /* ---- Utilidades ---- */
 function shuffle(arr) {
@@ -58,8 +63,8 @@ function prepareQuestion(item) {
 }
 
 /* ---- Inicio del examen ---- */
-function startExam() {
-  let pool = QUESTIONS.slice();
+function startExam(bank) {
+  let pool = (bank || QUESTIONS).slice();
   if (shuffleCheck.checked) pool = shuffle(pool);
 
   const n = parseInt(numSelect.value, 10);
@@ -98,6 +103,14 @@ function renderQuestion() {
 
   nextBtn.disabled = answers[current] === null;
   nextBtn.textContent = current === examQuestions.length - 1 ? "Finalizar ✔" : "Siguiente →";
+  prevBtn.disabled = current === 0;
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
 }
 
 function selectOption(i) {
@@ -172,8 +185,17 @@ function buildReview(onlyWrong) {
 }
 
 /* ---- Eventos ---- */
-startBtn.addEventListener("click", startExam);
+startBtn.addEventListener("click", () => startExam(QUESTIONS));
+startExtraBtn.addEventListener("click", () => startExam(QUESTIONS_EXTRA));
 nextBtn.addEventListener("click", nextQuestion);
+prevBtn.addEventListener("click", prevQuestion);
+homeBtn.addEventListener("click", () => {
+  if (confirm("¿Volver al inicio? Se perderá el progreso de este examen.")) {
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+  }
+});
 retryBtn.addEventListener("click", () => {
   resultScreen.classList.add("hidden");
   startScreen.classList.remove("hidden");
