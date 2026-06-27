@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Teórico de Conducción · Simulacro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🚦 Simulacro Examen Teórico de Conducción</h1>
+    <p class="subtitle">Código Nacional de Tránsito · Ley 769 de 2002</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Pantalla de inicio -->
+    <section id="start-screen" class="card">
+      <h2>Prepárate para tu examen 🚗🏍️</h2>
+      <p>Pon a prueba lo que viste en clase: señales, artículos, mecánica, normas y seguridad vial.</p>
+
+      <div class="config">
+        <label for="num-questions">¿Cuántas preguntas quieres responder?</label>
+        <select id="num-questions">
+          <option value="10">10 preguntas (rápido)</option>
+          <option value="20" selected>20 preguntas</option>
+          <option value="40">40 preguntas</option>
+          <option value="0">Todas las preguntas</option>
+        </select>
+
+        <label class="checkbox">
+          <input type="checkbox" id="shuffle" checked />
+          Mezclar el orden de las preguntas
+        </label>
+      </div>
+
+      <p class="total-info">Banco de preguntas disponibles: <strong id="total-count">0</strong></p>
+
+      <button id="start-btn" class="btn btn-primary">Iniciar examen ▶</button>
+    </section>
+
+    <!-- Pantalla del examen -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="quiz-header">
+        <span id="progress-text">Pregunta 1 de 20</span>
+        <span id="category-tag" class="tag">Categoría</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+
+      <h2 id="question-text">Texto de la pregunta</h2>
+      <div id="options" class="options"></div>
+
+      <div class="quiz-nav">
+        <button id="next-btn" class="btn btn-primary" disabled>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Pantalla de resultados -->
+    <section id="result-screen" class="card hidden">
+      <h2>📊 Resultado del examen</h2>
+      <div id="score-circle" class="score-circle">
+        <span id="score-percent">0%</span>
+      </div>
+      <p id="score-detail" class="score-detail"></p>
+      <p id="verdict" class="verdict"></p>
+
+      <h3>Revisión de tus respuestas</h3>
+      <div id="review" class="review"></div>
+
+      <div class="result-actions">
+        <button id="retry-btn" class="btn btn-primary">Hacer otro examen 🔁</button>
+        <button id="review-wrong-btn" class="btn btn-secondary">Ver solo las incorrectas ❌</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Hecho para practicar · Simulacro de examen de conducción</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
